@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasca Restaurante | Restaurante português em Boa Viagem, Recife, desde 1979</title>
+<meta name="description" content="Tasca Restaurante: cozinha portuguesa e internacional em Boa Viagem, Recife, desde 1979. Bacalhau, cardápio completo e reservas pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Tasca Restaurante",
+  "servesCuisine": ["Portuguesa", "Internacional"],
+  "foundingDate": "1979",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Dom José Lopes, 165",
+    "addressLocality": "Recife",
+    "addressRegion": "PE",
+    "addressCountry": "BR"
+  },
+  "telephone": "[WHATSAPP]",
+  "acceptsReservations": "True",
+  "sameAs": ["https://www.instagram.com/tascarestaurante/"]
+}
+</script>
+<style>
+:root{
+  --oliva:#5f6150; --oliva-esc:#3e4034; --creme:#f6f1e7; --papel:#fbf8f2;
+  --tinta:#2a2a24; --ouro:#a8874a; --azul:#24457a; --linha:#d9cfbd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;color:var(--tinta);background:var(--papel);line-height:1.6;font-size:16px}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+/* Faixa de azulejo */
+.azulejo{height:14px;background:
+  repeating-linear-gradient(45deg,var(--azul) 0 4px,transparent 4px 14px),
+  repeating-linear-gradient(-45deg,var(--azul) 0 4px,var(--creme) 4px 14px);opacity:.85}
+
+/* Topo */
+header{position:sticky;top:0;z-index:20;background:var(--oliva-esc);color:var(--creme)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.marca{font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:.18em;text-decoration:none}
+.marca small{display:block;font-family:'Lato';font-size:.55rem;letter-spacing:.3em;opacity:.75;margin-top:-4px}
+.nav ul{display:none;list-style:none;gap:26px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.nav ul a{text-decoration:none;opacity:.85}
+.btn{display:inline-block;background:var(--ouro);color:#fff;text-decoration:none;border:0;
+  padding:12px 22px;font:700 .82rem 'Lato';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.btn:hover{background:#8f7240}
+.btn-sm{padding:9px 14px;font-size:.72rem}
+
+/* Placeholder de foto */
+.foto{background:repeating-linear-gradient(135deg,#e7dfcf 0 12px,#efe8da 12px 24px);
+  border:1px dashed #b9ab90;display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#7b705b;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:10px}
+
+/* Hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;color:#fff}
+.hero .foto{position:absolute;inset:0;border:0;color:#5c5444;align-items:flex-start;padding-top:90px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,31,25,.1) 30%,rgba(30,31,25,.85))}
+.hero-txt{position:relative;z-index:2;padding:0 22px 56px;max-width:1040px;margin:0 auto;width:100%}
+.selo{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:#e9d8b3}
+.hero h1{font-size:2.7rem;margin:10px 0 14px}
+.hero p{max-width:460px;opacity:.92;margin-bottom:24px}
+
+section{padding:72px 0}
+.eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+h2{font-size:2.2rem;margin-bottom:18px;color:var(--oliva-esc)}
+.ornamento{width:60px;height:1px;background:var(--ouro);margin:18px 0 26px;position:relative}
+.ornamento::after{content:"";position:absolute;left:26px;top:-4px;width:8px;height:8px;background:var(--ouro);transform:rotate(45deg)}
+
+/* História */
+.historia{display:grid;gap:30px}
+.historia .foto{aspect-ratio:4/5}
+.ano{font-family:'Cormorant Garamond';font-size:4.5rem;color:var(--ouro);line-height:1}
+
+/* Bacalhau */
+.destaque{background:var(--oliva-esc);color:var(--creme)}
+.destaque h2{color:var(--creme)}
+.destaque-grid{display:grid;gap:28px;align-items:center}
+.destaque .foto{aspect-ratio:1;background:repeating-linear-gradient(135deg,#55574a 0 12px,#4c4e42 12px 24px);color:#cfc6b2;border-color:#7b7c6c}
+
+/* Cardápio */
+.cardapio{background:var(--creme)}
+.abas{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:28px;scrollbar-width:none}
+.aba{flex:0 0 auto;background:none;border:1px solid var(--linha);padding:9px 16px;font:700 .75rem 'Lato';
+  letter-spacing:.1em;text-transform:uppercase;color:var(--oliva);cursor:pointer;border-radius:2px}
+.aba.ativa{background:var(--oliva);color:#fff;border-color:var(--oliva)}
+.secao-menu{display:none}
+.secao-menu.ativa{display:grid;gap:18px}
+.prato{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--linha)}
+.prato .foto{aspect-ratio:1;font-size:.6rem}
+.prato-topo{display:flex;align-items:baseline;gap:8px}
+.prato h3{font-size:1.3rem}
+.pontos{flex:1;border-bottom:1px dotted #b3a68c;transform:translateY(-4px)}
+.preco{font-weight:700;color:var(--oliva-esc);white-space:nowrap}
+.prato p{font-size:.88rem;color:#6a6555}
+.nota{margin-top:24px;font-size:.8rem;color:#7b705b;font-style:italic}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeria .foto{aspect-ratio:1}
+.foto{position:relative;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .foto img{position:absolute}
+
+/* Reserva */
+.reserva{background:var(--oliva);color:var(--creme)}
+.reserva h2{color:var(--creme)}
+form{display:grid;gap:14px;margin-top:10px;max-width:520px}
+label{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+input,select{width:100%;margin-top:6px;padding:13px;font:1rem 'Lato';border:1px solid #8a8c78;background:var(--papel);color:var(--tinta);border-radius:2px}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.erro{color:#ffd9a8;font-size:.85rem;min-height:1.2em}
+form .btn{padding:16px;font-size:.88rem}
+
+/* Visita */
+.info{display:grid;gap:30px}
+.info h3{font-size:1.35rem;color:var(--oliva-esc);margin-bottom:6px}
+.horarios{list-style:none}
+.horarios li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--linha);font-size:.95rem}
+.horarios span:last-child{color:#6a6555}
+.mapa{border:0;width:100%;aspect-ratio:4/3;filter:grayscale(.4) sepia(.15)}
+
+footer{background:var(--oliva-esc);color:var(--creme);text-align:center;padding:36px 22px;font-size:.82rem}
+footer .marca{font-size:1.4rem;display:inline-block;margin-bottom:10px}
+footer a{opacity:.85}
+
+/* Botão fixo celular */
+.fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+@media(min-width:820px){
+  .nav ul{display:flex}
+  .hero h1{font-size:4.2rem}
+  .historia,.destaque-grid,.info{grid-template-columns:1fr 1fr;gap:60px}
+  .secao-menu.ativa{grid-template-columns:1fr 1fr;column-gap:48px}
+  .galeria{grid-template-columns:repeat(4,1fr)}
+  .fixo{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#inicio" class="marca">TASCA<small>COZINHA PORTUGUESA</small></a>
+    <ul>
+      <li><a href="#historia">História</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#visita">Visite</a></li>
+    </ul>
+    <a href="#reserva" class="btn btn-sm">Reservar</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <div class="foto"><img src="fotos-tasca/01-capa-salao-azulejos.jpg" alt="Salão do Tasca com azulejos portugueses" loading="lazy"></div>
+  <div class="hero-txt">
+    <div class="selo">Desde 1979 &middot; Boa Viagem, Recife</div>
+    <h1>Tasca Restaurante</h1>
+    <p>Cozinha portuguesa e internacional, com o bacalhau como protagonista, há mais de quatro décadas à mesa do Recife.</p>
+    <a href="#reserva" class="btn">Reservar uma mesa</a>
+  </div>
+</section>
+<div class="azulejo"></div>
+
+<section id="historia">
+  <div class="wrap historia">
+    <div>
+      <div class="eyebrow">Nossa história</div>
+      <div class="ano">1979</div>
+      <h2>Uma tasca portuguesa no coração de Boa Viagem</h2>
+      <div class="ornamento"></div>
+      <p>[HISTÓRIA: texto a confirmar com o Elizeu. Quem fundou, como começou em 1979, o que mudou e o que permanece igual até hoje.]</p>
+      <p style="margin-top:14px">[HISTÓRIA – 2º parágrafo: tradição da casa, prêmios recebidos, a relação com os clientes de várias gerações.]</p>
+    </div>
+    <div class="foto"><img src="fotos-tasca/02-historia-bacalhau-premios.jpg" alt="Bacalhau inteiro e os prêmios do Tasca" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="destaque">
+  <div class="wrap destaque-grid">
+    <div class="foto"><img src="fotos-tasca/03-destaque-bacalhau.jpg" alt="Bacalhau do Tasca" loading="lazy"></div>
+    <div>
+      <div class="eyebrow">A especialidade da casa</div>
+      <h2>O bacalhau do Tasca</h2>
+      <div class="ornamento"></div>
+      <p>[DESCRIÇÃO DO BACALHAU: preparo, acompanhamentos e para quantas pessoas serve, conforme o cardápio.]</p>
+      <p style="margin:18px 0 26px;font-family:'Cormorant Garamond';font-size:1.5rem">[PRATO] &mdash; [PREÇO]</p>
+      <a href="#reserva" class="btn">Reservar para provar</a>
+    </div>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio">
+  <div class="wrap">
+    <div class="eyebrow">Cardápio</div>
+    <h2>À mesa</h2>
+    <div class="ornamento"></div>
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-aba="entradas">Entradas</button>
+      <button class="aba" data-aba="bacalhaus">Bacalhaus</button>
+      <button class="aba" data-aba="principais">Pratos principais</button>
+      <button class="aba" data-aba="sobremesas">Sobremesas</button>
+      <button class="aba" data-aba="bebidas">Vinhos e drinks</button>
+    </div>
+    <div id="menu"></div>
+    <p class="nota">Prévia: pratos, descrições e preços serão preenchidos a partir do cardápio oficial.</p>
+  </div>
+</section>
+
+<section style="padding:0 0 8px">
+  <div class="galeria">
+    <div class="foto"><img src="fotos-tasca/19-galeria-vinho.jpg" alt="Vinho servido no Tasca" loading="lazy"></div><div class="foto"><img src="fotos-tasca/20-galeria-arroz-de-mariscos.jpg" alt="Prato de frutos do mar do Tasca" loading="lazy"></div>
+    <div class="foto"><img src="fotos-tasca/21-galeria-mesa-posta.jpg" alt="Prato do Tasca" loading="lazy"></div><div class="foto"><img src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="Sobremesa do Tasca" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="reserva" id="reserva">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#e9d8b3">Reservas</div>
+    <h2>Reserve sua mesa</h2>
+    <p>Preencha os dados abaixo. A mensagem é enviada pronta para o WhatsApp do restaurante e a equipe confirma a disponibilidade.</p>
+    <form id="form-reserva" novalidate>
+      <label>Nome<input type="text" id="nome" autocomplete="name" placeholder="Seu nome"></label>
+      <div class="duas">
+        <label>Data<input type="date" id="data"></label>
+        <label>Horário<select id="hora"></select></label>
+      </div>
+      <label>Pessoas<select id="pessoas"></select></label>
+      <div class="erro" id="erro" role="alert"></div>
+      <button type="submit" class="btn">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap info">
+    <div>
+      <div class="eyebrow">Visite</div>
+      <h2>Onde estamos</h2>
+      <div class="ornamento"></div>
+      <h3>Endereço</h3>
+      <p>Rua Dom José Lopes, 165 &ndash; Boa Viagem, Recife/PE<br>Entre a Av. Conselheiro Aguiar e a Av. Domingos Ferreira</p>
+      <h3 style="margin-top:26px">Horários</h3>
+      <ul class="horarios">
+        <li><span>Segunda e terça</span><span>Fechado</span></li>
+        <li><span>Quarta a sábado</span><span>Almoço e jantar [HORÁRIOS]</span></li>
+        <li><span>Domingo</span><span>Almoço [HORÁRIO]</span></li>
+      </ul>
+      <p style="margin-top:22px"><a href="https://www.instagram.com/tascarestaurante/" target="_blank" rel="noopener">@tascarestaurante</a></p>
+    </div>
+    <iframe class="mapa" loading="lazy" title="Mapa do Tasca Restaurante"
+      src="https://www.google.com/maps?q=Rua+Dom+Jos%C3%A9+Lopes,+165,+Boa+Viagem,+Recife&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="marca">TASCA</div>
+  <p>Restaurante português em Boa Viagem, Recife &middot; Desde 1979</p>
+  <p style="margin-top:8px">Rua Dom José Lopes, 165 &middot; <a href="https://www.instagram.com/tascarestaurante/">Instagram</a></p>
+  <p style="margin-top:18px;opacity:.6;font-size:.72rem">Prévia desenvolvida por HostQuest</p>
+</footer>
+
+<a href="#reserva" class="btn fixo">Reservar mesa</a>
+
+<script>
+// Número do WhatsApp: só dígitos com DDI e DDD, ex.: 5581999999999
+const WHATSAPP = "[WHATSAPP]";
+
+const fotosMenu = {
+  entradas:   ["fotos-tasca/04-entrada-caldo-verde.jpg","fotos-tasca/05-entrada-paes-petiscos.jpg","fotos-tasca/06-entrada-grelos.jpg","fotos-tasca/21-galeria-mesa-posta.jpg"],
+  bacalhaus:  ["fotos-tasca/07-bacalhau-ze-do-pipo.jpg","fotos-tasca/08-bacalhau-2.jpg","fotos-tasca/09-bacalhau-3.jpg","fotos-tasca/10-bacalhau-4.jpg"],
+  principais: ["fotos-tasca/11-principal-arroz-de-polvo.jpg","fotos-tasca/12-principal-polvo-massa.jpg","fotos-tasca/13-principal-feijoada-frutos-do-mar.jpg","fotos-tasca/14-principal-arroz-ovo.jpg"],
+  sobremesas: ["fotos-tasca/15-sobremesa-bolo.jpg","fotos-tasca/16-sobremesa-pastel-de-nata.jpg"],
+  bebidas:    ["fotos-tasca/17-vinho-1.jpg","fotos-tasca/18-vinho-mesa.jpg","fotos-tasca/19-galeria-vinho.jpg"]
+};
+const categorias = Object.keys(fotosMenu);
+const menu = document.getElementById("menu");
+categorias.forEach((c,i)=>{
+  const sec = document.createElement("div");
+  sec.className = "secao-menu" + (i===0?" ativa":"");
+  sec.id = "menu-"+c;
+  fotosMenu[c].forEach(f=>{
+    sec.insertAdjacentHTML("beforeend",
+      `<div class="prato"><div class="foto">${f?`<img src="${f}" alt="Prato do Tasca" loading="lazy">`:"[FOTO]"}</div><div>
+        <div class="prato-topo"><h3>[PRATO]</h3><span class="pontos"></span><span class="preco">[PREÇO]</span></div>
+        <p>[DESCRIÇÃO]</p></div></div>`);
+  });
+  menu.appendChild(sec);
+});
+document.querySelectorAll(".aba").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".aba").forEach(x=>x.classList.remove("ativa"));
+  document.querySelectorAll(".secao-menu").forEach(x=>x.classList.remove("ativa"));
+  b.classList.add("ativa");
+  document.getElementById("menu-"+b.dataset.aba).classList.add("ativa");
+}));
+
+// Horários: ajustar quando o restaurante confirmar
+const almoco = ["11:30","12:00","12:30","13:00","13:30","14:00"];
+const jantar = ["18:30","19:00","19:30","20:00","20:30","21:00","21:30"];
+const dataEl = document.getElementById("data"), horaEl = document.getElementById("hora"), pesEl = document.getElementById("pessoas");
+for(let p=1;p<=12;p++) pesEl.add(new Option(p+(p===1?" pessoa":" pessoas"),p));
+pesEl.add(new Option("Mais de 12","mais de 12"));
+pesEl.value = 2;
+const hoje = new Date(); hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
+dataEl.min = hoje.toISOString().slice(0,10);
+
+function preencherHoras(){
+  horaEl.innerHTML = "";
+  if(!dataEl.value){ horaEl.add(new Option("Escolha a data","")); return; }
+  const dia = new Date(dataEl.value+"T12:00").getDay(); // 0 dom
+  if(dia===1||dia===2){ horaEl.add(new Option("Fechado neste dia","")); return; }
+  const lista = dia===0 ? almoco : almoco.concat(jantar);
+  lista.forEach(h=>horaEl.add(new Option(h,h)));
+}
+dataEl.addEventListener("change",preencherHoras); preencherHoras();
+
+document.getElementById("form-reserva").addEventListener("submit",e=>{
+  e.preventDefault();
+  const erro = document.getElementById("erro");
+  const nome = document.getElementById("nome").value.trim();
+  if(!nome||!dataEl.value||!horaEl.value){ erro.textContent = "Preencha nome, uma data de funcionamento e o horário."; return; }
+  erro.textContent = "";
+  const [a,m,d] = dataEl.value.split("-");
+  const msg = `Olá! Gostaria de reservar uma mesa no Tasca.\n\nNome: ${nome}\nData: ${d}/${m}/${a}\nHorário: ${horaEl.value}\nPessoas: ${pesEl.value}\n\nAguardo a confirmação. Obrigado!`;
+  window.open(`https://wa.me/${WHATSAPP.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+</script>
+</body>
+</html>
