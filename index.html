@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tasca</title>
+<title>Tasca Restaurante | Restaurante português em Boa Viagem, Recife, desde 1979</title>
 <meta name="description" content="Tasca Restaurante: cozinha portuguesa em Boa Viagem, Recife, desde 1979. Mais de 20 receitas de bacalhau, 36 premiações como melhor restaurante português da cidade. Reservas pelo WhatsApp.">
 <meta name="theme-color" content="#3e4034">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -119,9 +119,10 @@ h2{font-size:2.4rem;margin-bottom:6px;color:var(--oliva-esc)}
 /* ---------- Pratos em destaque ---------- */
 .cards{display:grid;grid-template-columns:1fr;gap:20px}
 .card{background:#fff;overflow:hidden;border:1px solid var(--linha)}
-.card .im{overflow:hidden;aspect-ratio:4/3;background:#e7dfcf}
-.card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.07)}
+.card .im{position:relative;overflow:hidden;aspect-ratio:1;background:#3e4034}
+.card .im .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(20px) brightness(.7);transform:scale(1.25)}
+.card .im .fg{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .im .fg{transform:scale(1.04)}
 .card .tx{padding:18px 20px 22px}
 .card h3{font-size:1.35rem;color:var(--oliva-esc);display:flex;justify-content:space-between;gap:10px}
 .card h3 span{font-family:var(--sans);font-size:.9rem;font-weight:700;white-space:nowrap;padding-top:4px}
@@ -317,12 +318,12 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
       <div class="ornamento"></div>
     </div>
     <div class="cards">
-      <article class="card rv d1"><div class="im"><img src="fotos-tasca/07-bacalhau-ze-do-pipo.jpg" alt="Bacalhau à Zé do Pipo" loading="lazy" decoding="async"></div><div class="tx"><h3>Bacalhau à Zé do Pipo <span>R$ 209</span></h3><p>Lascas largas, cebolas, azeitonas portuguesas, purê e fina camada de maionese, gratinado.</p></div></article>
-      <article class="card rv d2"><div class="im"><img src="fotos-tasca/11-principal-arroz-de-polvo.jpg" alt="Polvo à Malandrinho" loading="lazy" decoding="async"></div><div class="tx"><h3>Polvo à Malandrinho <span>R$ 149</span></h3><p>Arroz de polvo apurado no molho de vinho tinto.</p></div></article>
-      <article class="card rv d3"><div class="im"><img src="fotos-tasca/13-principal-feijoada-frutos-do-mar.jpg" alt="Feijoada de Frutos do Mar" loading="lazy" decoding="async"></div><div class="tx"><h3>Feijoada de Frutos do Mar <span>R$ 264</span></h3><p>Camarões, polvo, lagosta, peixe e mariscos com feijão branco.</p></div></article>
-      <article class="card rv d1"><div class="im"><img src="fotos-tasca/20-galeria-arroz-de-mariscos.jpg" alt="Arroz de Mariscos" loading="lazy" decoding="async"></div><div class="tx"><h3>Arroz de Mariscos <span>R$ 264</span></h3><p>Lagosta, mexilhões, polvo, camarões, mariscos e peixe. Serve 2 pessoas.</p></div></article>
-      <article class="card rv d2"><div class="im"><img src="fotos-tasca/12-principal-polvo-massa.jpg" alt="Polvo na Malga" loading="lazy" decoding="async"></div><div class="tx"><h3>Polvo na Malga <span>R$ 128</span></h3><p>Polvo com linguine no molho especial de ervas frescas.</p></div></article>
-      <article class="card rv d3"><div class="im"><img src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="Pastel de Nata" loading="lazy" decoding="async"></div><div class="tx"><h3>Pastel de Nata <span>R$ 18</span></h3><p>Massa folhada assada com recheio de creme de natas.</p></div></article>
+      <article class="card rv d1"><div class="im"><img class="bg" src="fotos-tasca/07-bacalhau-ze-do-pipo.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/07-bacalhau-ze-do-pipo.jpg" alt="Bacalhau à Zé do Pipo" loading="lazy" decoding="async"></div><div class="tx"><h3>Bacalhau à Zé do Pipo <span>R$ 209</span></h3><p>Lascas largas, cebolas, azeitonas portuguesas, purê e fina camada de maionese, gratinado.</p></div></article>
+      <article class="card rv d2"><div class="im"><img class="bg" src="fotos-tasca/11-principal-arroz-de-polvo.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/11-principal-arroz-de-polvo.jpg" alt="Polvo à Malandrinho" loading="lazy" decoding="async"></div><div class="tx"><h3>Polvo à Malandrinho <span>R$ 149</span></h3><p>Arroz de polvo apurado no molho de vinho tinto.</p></div></article>
+      <article class="card rv d3"><div class="im"><img class="bg" src="fotos-tasca/13-principal-feijoada-frutos-do-mar.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/13-principal-feijoada-frutos-do-mar.jpg" alt="Feijoada de Frutos do Mar" loading="lazy" decoding="async"></div><div class="tx"><h3>Feijoada de Frutos do Mar <span>R$ 264</span></h3><p>Camarões, polvo, lagosta, peixe e mariscos com feijão branco.</p></div></article>
+      <article class="card rv d1"><div class="im"><img class="bg" src="fotos-tasca/20-galeria-arroz-de-mariscos.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/20-galeria-arroz-de-mariscos.jpg" alt="Arroz de Mariscos" loading="lazy" decoding="async"></div><div class="tx"><h3>Arroz de Mariscos <span>R$ 264</span></h3><p>Lagosta, mexilhões, polvo, camarões, mariscos e peixe. Serve 2 pessoas.</p></div></article>
+      <article class="card rv d2"><div class="im"><img class="bg" src="fotos-tasca/12-principal-polvo-massa.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/12-principal-polvo-massa.jpg" alt="Polvo na Malga" loading="lazy" decoding="async"></div><div class="tx"><h3>Polvo na Malga <span>R$ 128</span></h3><p>Polvo com linguine no molho especial de ervas frescas.</p></div></article>
+      <article class="card rv d3"><div class="im"><img class="bg" src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="Pastel de Nata" loading="lazy" decoding="async"></div><div class="tx"><h3>Pastel de Nata <span>R$ 18</span></h3><p>Massa folhada assada com recheio de creme de natas.</p></div></article>
     </div>
   </div>
 </section>
