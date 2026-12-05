@@ -56,6 +56,18 @@ header.solido{background:rgba(62,64,52,.97);box-shadow:0 2px 18px rgba(0,0,0,.18
 .btn-linha{background:transparent;border:1px solid rgba(255,255,255,.6)}
 .btn-linha:hover{background:rgba(255,255,255,.1)}
 
+.menu-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;background:none;border:0;cursor:pointer;margin-right:-10px;padding:10px}
+.menu-btn span{display:block;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+.menu-aberto .menu-btn span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-aberto .menu-btn span:nth-child(2){opacity:0}
+.menu-aberto .menu-btn span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.nav-dir{display:flex;align-items:center;gap:14px}
+.painel{position:fixed;inset:64px 0 auto;background:rgba(62,64,52,.98);padding:10px 22px 26px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:all .3s;box-shadow:0 16px 30px rgba(0,0,0,.25)}
+.menu-aberto .painel{transform:none;opacity:1;visibility:visible}
+.menu-aberto{background:rgba(62,64,52,.98)}
+.painel a{display:block;padding:15px 0;border-bottom:1px solid rgba(246,241,231,.12);text-decoration:none;font-size:.85rem;letter-spacing:.16em;text-transform:uppercase}
+.painel .btn{margin-top:18px;text-align:center;border:0}
+
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--oliva-esc)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom 18s ease-out forwards;will-change:transform}
@@ -63,7 +75,7 @@ header.solido{background:rgba(62,64,52,.97);box-shadow:0 2px 18px rgba(0,0,0,.18
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,31,25,.55) 0%,rgba(30,31,25,.15) 35%,rgba(30,31,25,.88) 100%)}
 .hero-txt{position:relative;z-index:2;padding:0 22px 70px;max-width:1080px;margin:0 auto;width:100%}
 .selo{font-size:.72rem;letter-spacing:.38em;text-transform:uppercase;color:var(--ouro-claro)}
-.hero h1{font-size:3rem;margin:12px 0 16px}
+.hero h1{font-size:clamp(2.2rem,9vw,3rem);margin:12px 0 16px}
 .hero p{max-width:480px;opacity:.92;margin-bottom:28px;font-size:1.02rem}
 .hero .acoes{display:flex;gap:12px;flex-wrap:wrap}
 .hero-txt > *{opacity:0;transform:translateY(24px);animation:sobe .9s cubic-bezier(.2,.7,.2,1) forwards}
@@ -76,7 +88,7 @@ header.solido{background:rgba(62,64,52,.97);box-shadow:0 2px 18px rgba(0,0,0,.18
 
 section{padding:84px 0}
 .eyebrow{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ouro);margin-bottom:10px}
-h2{font-size:2.4rem;margin-bottom:6px;color:var(--oliva-esc)}
+h2{font-size:clamp(1.9rem,6vw,2.4rem);margin-bottom:6px;color:var(--oliva-esc)}
 .ornamento{width:64px;height:1px;background:var(--ouro);margin:20px 0 28px;position:relative}
 .ornamento::after{content:"";position:absolute;left:28px;top:-4px;width:8px;height:8px;background:var(--ouro);transform:rotate(45deg)}
 .centro{text-align:center}.centro .ornamento{margin-left:auto;margin-right:auto}
@@ -130,8 +142,8 @@ h2{font-size:2.4rem;margin-bottom:6px;color:var(--oliva-esc)}
 
 /* ---------- Cardápio ---------- */
 .cardapio{background:var(--creme)}
-.ferramentas{display:flex;flex-direction:column;gap:14px;margin-bottom:26px;position:sticky;top:64px;z-index:5;background:var(--creme);padding:12px 0}
-.abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ferramentas{display:flex;flex-direction:column;gap:14px;margin-bottom:26px;background:var(--creme);padding:12px 0}
+.abas{display:flex;flex-wrap:wrap;gap:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .abas::-webkit-scrollbar{display:none}
 .aba{flex:0 0 auto;background:none;border:1px solid var(--linha);padding:9px 15px;font:700 .7rem var(--sans);
   letter-spacing:.12em;text-transform:uppercase;color:var(--oliva);cursor:pointer;border-radius:2px;transition:all .25s}
@@ -198,9 +210,25 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
 .rd-base a{text-decoration:none}.rd-base a:hover{color:var(--ouro-claro)}
 
 .fixo{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);
-  transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  transform:translateY(calc(100% + 30px));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
 .fixo.on{transform:none}
 
+@media(max-width:639px){
+  .hero .acoes .btn{flex:1;text-align:center;padding:14px 12px}
+  .cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 12px;scroll-padding:0 22px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start}
+  .card.rv{opacity:1;transform:none}
+  .dica{display:block}
+  .lista-bac{font-size:.85rem}
+  .numeros strong{font-size:2rem}
+  .foto-moldura::before{inset:10px -8px -10px 8px}
+  .item .n{font-size:1.08rem}
+  .esp{padding:24px 20px}
+  section{padding:68px 0}
+  .rd-base{flex-direction:column;align-items:flex-start}
+}
+.dica{display:none;text-align:center;font-size:.75rem;color:#7b705b;margin-top:10px;letter-spacing:.06em}
 @media(min-width:640px){
   .rodape{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:1fr 1fr}
@@ -209,6 +237,9 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
 }
 @media(min-width:900px){
   .nav ul{display:flex}
+  .menu-btn,.painel{display:none}
+  .ferramentas{position:sticky;top:64px;z-index:5}
+  .abas{flex-wrap:nowrap}
   .hero h1{font-size:4.6rem}
   .historia,.destaque-grid,.info,.res-grid{grid-template-columns:1fr 1fr;gap:70px}
   .cards{grid-template-columns:repeat(3,1fr)}
@@ -236,8 +267,19 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
       <li><a href="#cardapio">Cardápio</a></li>
       <li><a href="#visita">Visite</a></li>
     </ul>
-    <a href="#reserva" class="btn btn-sm">Reservar</a>
+    <div class="nav-dir">
+      <a href="#reserva" class="btn btn-sm">Reservar</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="painel"><span></span><span></span><span></span></button>
+    </div>
   </div>
+  <nav class="painel" id="painel" aria-label="Menu">
+    <a href="#historia">História</a>
+    <a href="#bacalhau">Bacalhau</a>
+    <a href="#especiais">Especiais da semana</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#visita">Visite</a>
+    <a href="#reserva" class="btn">Reservar mesa</a>
+  </nav>
 </header>
 
 <main>
@@ -325,6 +367,7 @@ footer{background:var(--oliva-esc);color:var(--creme);padding:64px 0 96px;font-s
       <article class="card rv d2"><div class="im"><img class="bg" src="fotos-tasca/12-principal-polvo-massa.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/12-principal-polvo-massa.jpg" alt="Polvo na Malga" loading="lazy" decoding="async"></div><div class="tx"><h3>Polvo na Malga <span>R$ 128</span></h3><p>Polvo com linguine no molho especial de ervas frescas.</p></div></article>
       <article class="card rv d3"><div class="im"><img class="bg" src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="fg" src="fotos-tasca/16-sobremesa-pastel-de-nata.jpg" alt="Pastel de Nata" loading="lazy" decoding="async"></div><div class="tx"><h3>Pastel de Nata <span>R$ 18</span></h3><p>Massa folhada assada com recheio de creme de natas.</p></div></article>
     </div>
+    <p class="dica">Arraste para o lado para ver mais &rarr;</p>
   </div>
 </section>
 
@@ -623,6 +666,13 @@ const topo=document.getElementById("topo"), fixo=document.getElementById("fixo")
 new IntersectionObserver(([e])=>{ topo.classList.toggle("solido",!e.isIntersecting); fixo.classList.toggle("on",!e.isIntersecting); },{rootMargin:"-70px 0px 0px 0px"}).observe(document.getElementById("inicio"));
 new IntersectionObserver(([e])=>{ if(e.isIntersecting) fixo.classList.remove("on"); else if(topo.classList.contains("solido")) fixo.classList.add("on"); }).observe(document.getElementById("reserva"));
 
+
+// ---------- Menu do celular ----------
+const menuBtn=document.getElementById("menu-btn");
+function fecharMenu(){ topo.classList.remove("menu-aberto"); menuBtn.setAttribute("aria-expanded","false"); }
+menuBtn.addEventListener("click",()=>{ const ab=topo.classList.toggle("menu-aberto"); menuBtn.setAttribute("aria-expanded",ab); });
+document.querySelectorAll("#painel a").forEach(a=>a.addEventListener("click",fecharMenu));
+addEventListener("resize",()=>{ if(innerWidth>=900) fecharMenu(); });
 
 // ---------- Reserva ----------
 // Horários de exemplo: ajustar quando o restaurante confirmar
